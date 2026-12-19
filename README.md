@@ -1,8 +1,6 @@
 # Short Motivation API
  
-A lightweight REST API that serves random motivational quotes. Built with **FastAPI** and deployed on **Render**.
- 
-**Live URL:** https://short-motivation-api.onrender.com
+A lightweight REST API that serves random motivational quotes. Built with FastAPI.
  
 ---
  
@@ -46,7 +44,6 @@ Returns a random motivational quote.
 |------|---------|
 | [FastAPI](https://fastapi.tiangolo.com/) | Web framework |
 | [Uvicorn](https://www.uvicorn.org/) | ASGI server |
-| [Render](https://render.com/) | Cloud deployment |
 | Python 3 | Runtime |
  
 ---
@@ -61,7 +58,7 @@ cd short-motivation-api
  
 **2. Install dependencies**
 ```bash
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 ```
  
 **3. Start the server**
@@ -81,18 +78,6 @@ short-motivation-api/
 ├── requirements.txt  # Python dependencies
 └── README.md
 ```
- 
----
- 
-## Deployment
- 
-This project is deployed on **Render** as a free web service. The live API is accessible at:
- 
-```
-https://short-motivation-api.onrender.com/quote
-```
- 
-⚠️ Note: Free tier on Render spins down after inactivity. The first request after idle may take ~30 seconds to respond ⚠️
  
 ---
  
