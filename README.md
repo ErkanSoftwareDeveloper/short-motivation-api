@@ -1,102 +1,30 @@
 # Short Motivation API
- 
-A lightweight REST API that serves random motivational quotes. Built with **FastAPI** and deployed on **Render**.
- 
-**Live URL:** https://short-motivation-api.onrender.com
- 
----
- 
-## About
- 
-Short Motivation API is a simple, open-access API that returns a random motivational quote with every request. No authentication required, no rate limits — just hit the endpoint and get inspired.
- 
----
- 
-## Endpoints
- 
-### `GET /`
- 
-Health check — confirms the API is running.
- 
-**Response:**
-```json
-{
-  "message": "Motivation API is running!"
-}
-```
- 
----
- 
-### `GET /quote`
- 
-Returns a random motivational quote.
- 
-**Response:**
-```json
-{
-  "quote": "Discipline equals freedom."
-}
-```
- 
----
- 
-## Tech Stack
- 
-| Tool | Purpose |
-|------|---------|
-| [FastAPI](https://fastapi.tiangolo.com/) | Web framework |
-| [Uvicorn](https://www.uvicorn.org/) | ASGI server |
-| [Render](https://render.com/) | Cloud deployment |
-| Python 3 | Runtime |
- 
----
- 
-## Run Locally
- 
-**1. Clone the repository**
+
+A small FastAPI app that picks a random quote from a list in [app.py](app.py). Each request makes a fresh selection, so repeats are possible.
+
+[Try the deployed endpoint](https://short-motivation-api.onrender.com/quote) · [License](LICENSE)
+
+## Run locally
+
+From the repository root on macOS or Linux, run
+
 ```bash
-git clone https://github.com/ErkanSoftwareDeveloper/short-motivation-api.git
-cd short-motivation-api
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m uvicorn app:app --reload
 ```
- 
-**2. Install dependencies**
+
+## Requests
+
 ```bash
-pip install -r requirements.txt
+curl http://127.0.0.1:8000/
+curl http://127.0.0.1:8000/quote
 ```
- 
-**3. Start the server**
-```bash
-uvicorn app:app --reload
-```
- 
-The API will be available at `http://127.0.0.1:8000`.
- 
----
- 
-## Project Structure
- 
-```
-short-motivation-api/
-├── app.py            # FastAPI app & all endpoints
-├── requirements.txt  # Python dependencies
-└── README.md
-```
- 
----
- 
-## Deployment
- 
-This project is deployed on **Render** as a free web service. The live API is accessible at:
- 
-```
-https://short-motivation-api.onrender.com/quote
-```
- 
-⚠️ Note: Free tier on Render spins down after inactivity. The first request after idle may take ~30 seconds to respond ⚠️
- 
----
- 
-## License
- 
-This project is licensed under the [MIT License](LICENSE).
- 
+
+| Request | Example response |
+| --- | --- |
+| `GET /` | `{"message": "Motivation API is running!"}` |
+| `GET /quote` | `{"quote": "Never give up."}` |
+
+To add a quote, edit the `quotes` list in [app.py](app.py). Keep at least one entry so the endpoint can pick a result.
